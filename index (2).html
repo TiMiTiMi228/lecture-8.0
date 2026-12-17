@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Единый интерактивный конспект: HTML, JavaScript, публикация, доступность, API, UI-компоненты, DFD-модель, IDEF0-декомпозиция и классификатор предметной области.">
+  <title>Фронтенд · Единый интерактивный конспект</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#hero" aria-label="В начало конспекта">
+      <span class="brand-mark">FE</span>
+      <span class="brand-text"><b>FRONTEND COURSE</b><span>Единый конспект</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Разделы конспекта">
+      <a href="#html">HTML</a>
+      <a href="#js">JavaScript</a>
+      <a href="#publish">Публикация</a>
+      <a href="#a11y">Доступность</a>
+      <a href="#api">API</a>
+      <a href="#ui">Компоненты</a>
+      <a href="#model">Модель</a>
+      <a href="#ux">Декомпозиция</a>
+      <a href="#classifier">Классификатор</a>
+      <a href="#checklist">Чек-лист</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Единый конспект · все темы курса</span>
+          <h1>Фронтенд: от <span class="grad-text">тега</span> до <span class="grad-text">модели</span></h1>
+          <p class="lead">HTML, JavaScript, публикация сайта, доступность, API и UI-компоненты — в одном интерактивном документе. Плюс три блока моделирования предметной области: DFD-диаграмма, IDEF0-декомпозиция и иерархический классификатор.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#html">Начать <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#model">К DFD-модели</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b>10</b><span>разделов</span></div>
+            <div class="stat"><b>3</b><span>CASE-блока</span></div>
+            <div class="stat"><b>100+</b><span>элементов в справочнике</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="code-head"><span>career-path.js</span><button class="copy-btn" type="button" data-copy="#heroCode">Скопировать</button></div>
+          <pre class="code" id="heroCode">// что дальше после основ?
+const developer = {
+  foundation: ["HTML", "CSS", "JS"],
+  next: "framework + real projects",
+  goal: "уверенный Junior+",
+  mindset: "учиться каждый день"
+};
+
+// главная мысль:
+// фреймворки приходят и уходят,
+// а база остаётся с вами навсегда.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- HTML -->
+    <section id="html">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">01 · HTML — структура</span>
+          <h2>Скелет документа и правила вложенности</h2>
+          <p class="lead">HTML описывает структуру страницы. Семантика важна и для поисковиков, и для скринридеров.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="mt-12">Минимальный документ</h3>
+            <div class="code-head mt-12"><span>index.html</span><button class="copy-btn" type="button" data-copy="#htmlCode">Скопировать</button></div>
+            <pre class="code" id="htmlCode">&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+        content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Моя страница&lt;/title&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Привет, мир!&lt;/h1&gt;
+  &lt;script src="js/script.js" defer&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+          </div>
+
+          <div class="card">
+            <h3 class="mt-12">Вложенность: как правильно</h3>
+            <div class="code-head mt-12"><span>nesting.html</span><button class="copy-btn" type="button" data-copy="#nestingCode">Скопировать</button></div>
+            <pre class="code" id="nestingCode">&lt;!-- Неправильно: теги пересекаются --&gt;
+&lt;p&gt;&lt;strong&gt;Жирный и &lt;em&gt;курсив&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;
+
+&lt;!-- Правильно: каждый тег закрыт
+     внутри своего родителя --&gt;
+&lt;p&gt;&lt;strong&gt;Жирный&lt;/strong&gt;
+   и &lt;em&gt;курсив&lt;/em&gt;&lt;/p&gt;</pre>
+            <p class="hint">Одиночные теги не имеют закрывающей пары: <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;img&gt;</code>.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap mt-24">
+          <table>
+            <thead>
+              <tr><th>Элемент</th><th>Назначение</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Объявляет современный стандарт HTML5. Всегда первая строка.</td></tr>
+              <tr><td><code>&lt;html lang="ru"&gt;</code></td><td>Корневой элемент; <code>lang</code> помогает поисковикам и скринридерам.</td></tr>
+              <tr><td><code>&lt;head&gt;</code></td><td>Служебная информация: кодировка, заголовок, стили. Пользователю не видна.</td></tr>
+              <tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>Кодировка. Без неё вместо кириллицы будут «кракозябры».</td></tr>
+              <tr><td><code>&lt;meta name="viewport"&gt;</code></td><td>Корректное отображение на мобильных устройствах.</td></tr>
+              <tr><td><code>&lt;title&gt;</code></td><td>Текст во вкладке браузера и в результатах поиска.</td></tr>
+              <tr><td><code>&lt;body&gt;</code></td><td>Всё видимое содержимое страницы.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2 mt-24">
+          <div class="card">
+            <h3>Блочные элементы</h3>
+            <p class="hint">Занимают всю ширину, начинаются с новой строки.</p>
+            <p class="mt-12"><code>&lt;div&gt;</code> · <code>&lt;p&gt;</code> · <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> · <code>&lt;section&gt;</code> · <code>&lt;ul&gt;</code> · <code>&lt;article&gt;</code></p>
+          </div>
+          <div class="card">
+            <h3>Строчные элементы</h3>
+            <p class="hint">Занимают только своё содержимое, идут в потоке текста.</p>
+            <p class="mt-12"><code>&lt;span&gt;</code> · <code>&lt;a&gt;</code> · <code>&lt;strong&gt;</code> · <code>&lt;em&gt;</code> · <code>&lt;img&gt;</code></p>
+          </div>
+        </div>
+
+        <div class="card mt-24">
+          <h3>Изображения и атрибуты</h3>
+          <div class="code-head mt-12"><span>img.html</span><button class="copy-btn" type="button" data-copy="#imgCode">Скопировать</button></div>
+          <pre class="code" id="imgCode">&lt;img src="img/avatar.jpg"
+     alt="Фото Будажапова Тимура"
+     width="200" height="200"&gt;</pre>
+          <p class="hint"><b>alt</b> — обязательный альтернативный текст: показывается, если картинка не загрузилась, и озвучивается скринридером. <b>width/height</b> помогают избежать «прыжков» макета.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- JS -->
+    <section id="js">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">02 · JavaScript — поведение</span>
+          <h2>Переменные, типы данных и условия</h2>
+          <p class="lead">JS выполняется в браузере и оживляет страницу: реагирует на события, меняет DOM, проверяет формы, загружает данные.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Три кита веб-страницы</h3>
+            <div class="table-wrap mt-12">
+              <table>
+                <tbody>
+                  <tr><td><b>HTML</b></td><td>структура</td></tr>
+                  <tr><td><b>CSS</b></td><td>оформление</td></tr>
+                  <tr><td><b>JS</b></td><td>поведение</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 class="mt-24">Подключение скриптов</h3>
+            <div class="code-head mt-12"><span>index.html</span><button class="copy-btn" type="button" data-copy="#scriptCode">Скопировать</button></div>
+            <pre class="code" id="scriptCode">&lt;!-- в head или перед &lt;/body&gt; --&gt;
+&lt;script src="js/script.js" defer&gt;&lt;/script&gt;</pre>
+            <p class="hint"><b>defer</b> — скрипт выполнится после полной загрузки HTML, когда элементы уже в DOM. Место подключения становится непринципиальным.</p>
+          </div>
+
+          <div class="card">
+            <h3>Переменные: <code>const</code> и <code>let</code></h3>
+            <div class="code-head mt-12"><span>variables.js</span><button class="copy-btn" type="button" data-copy="#varCode">Скопировать</button></div>
+            <pre class="code" id="varCode">let age = 20; // можно менять
+age = 67;
+
+const name = "Иван"; // константа, менять нельзя
+// name = "Пётр"; // TypeError</pre>
+            <p class="hint"><b>Правило:</b> начинайте с <code>const</code> и переходите на <code>let</code>, только если значение действительно будет меняться.</p>
+          </div>
+        </div>
+
+        <div class="card mt-24">
+          <h3>Типы данных</h3>
+          <div class="table-wrap mt-12">
+            <table>
+              <thead><tr><th>Тип</th><th>Пример</th><th>Комментарий</th></tr></thead>
+              <tbody>
+                <tr><td><code>string</code></td><td><code>const text = "Привет";</code></td><td>Строка</td></tr>
+                <tr><td><code>number</code></td><td><code>const price = 0.0000002;</code></td><td>Число</td></tr>
+                <tr><td><code>boolean</code></td><td><code>const isActive = true;</code></td><td><code>true</code> / <code>false</code></td></tr>
+                <tr><td><code>null</code></td><td><code>const empty = null;</code></td><td>Намеренная пустота</td></tr>
+                <tr><td><code>undefined</code></td><td><code>let notSet;</code></td><td>Значение не задано</td></tr>
+                <tr><td><code>object</code></td><td><code>{ name: "Артур", age: 52 }</code></td><td>Набор пар ключ-значение</td></tr>
+                <tr><td><code>array</code></td><td><code>["HTML", "CSS", "JS"]</code></td><td>Упорядоченный список</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2 mt-24">
+          <div class="card">
+            <h3>Шаблонные строки</h3>
+            <div class="code-head mt-12"><span>strings.js</span><button class="copy-btn" type="button" data-copy="#strCode">Скопировать</button></div>
+            <pre class="code" id="strCode">const name = "Ардан";
+const age = 25;
+
+// старый способ (не рекомендуется)
+const msg1 = "Йоу, " + name + "! Тебе " + age + " лет";
+
+// современный способ — обратные кавычки
+const msg2 = `Йоу, ${name}! Тебе ${age} лет`;</pre>
+          </div>
+          <div class="card">
+            <h3>Условия и консоль</h3>
+            <div class="code-head mt-12"><span>conditions.js</span><button class="copy-btn" type="button" data-copy="#condCode">Скопировать</button></div>
+            <pre class="code" id="condCode">const hour = 14;
+
+if (hour &lt; 12) {
+  console.log("Всем доброе утро =)");
+} else if (hour &lt; 18) {
+  console.log("Всем добрый день =P");
+} else {
+  console.log("Всем добрый вечер =/");
+}
+
+console.log("Проверка:", 2 + 2);</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПУБЛИКАЦИЯ -->
+    <section id="publish">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">03 · Публикация — из компьютера в интернет</span>
+          <h2>Что происходит, когда мы вводим адрес сайта</h2>
+          <p class="lead">Семь шагов от ввода адреса до отрисованной страницы.</p>
+        </div>
+
+        <div class="card">
+          <ol style="list-style:none;display:flex;flex-direction:column;gap:9px">
+            <li style="display:flex;gap:12px;align-items:flex-start"><b style="color:var(--cyan);font-family:var(--mono);min-width:22px">01</b><span>Вводим: <code>my-site.netlify.app</code></span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start"><b style="color:var(--cyan);font-family:var(--mono);min-width:22px">02</b><span>Браузер спрашивает DNS-сервер: «Какой IP-адрес у этого домена?»</span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start"><b style="color:var(--cyan);font-family:var(--mono);min-width:22px">03</b><span>DNS отвечает: <code>104.198.14.52</code></span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start"><b style="color:var(--cyan);font-family:var(--mono);min-width:22px">04</b><span>Браузер устанавливает соединение и отправляет HTTP-запрос: <code>GET /</code></span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start"><b style="color:var(--cyan);font-family:var(--mono);min-width:22px">05</b><span>Сервер находит файл и отвечает: <code>200 OK</code> + <code>index.html</code></span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start"><b style="color:var(--cyan);font-family:var(--mono);min-width:22px">06</b><span>Браузер читает HTML, находит <code>&lt;link&gt;</code> и <code>&lt;script&gt;</code>, скачивает <code>style.css</code> и <code>script.js</code></span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start"><b style="color:var(--cyan);font-family:var(--mono);min-width:22px">07</b><span>Страница отрисована на экране</span></li>
+          </ol>
+        </div>
+
+        <div class="table-wrap mt-24">
+          <table>
+            <thead><tr><th>Участник</th><th>Роль</th><th>Аналогия</th></tr></thead>
+            <tbody>
+              <tr><td>Клиент (браузер)</td><td>Запрашивает и отображает</td><td>Посетитель библиотеки</td></tr>
+              <tr><td>Сервер</td><td>Хранит файлы и отдаёт их</td><td>Библиотекарь</td></tr>
+              <tr><td>DNS</td><td>Переводит домен в IP-адрес</td><td>Телефонная книга</td></tr>
+              <tr><td>Провайдер</td><td>Даёт доступ в интернет</td><td>Дорога до библиотеки</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2 mt-24">
+          <div class="card">
+            <h3>Анатомия URL</h3>
+            <div class="code-head mt-12"><span>url</span><button class="copy-btn" type="button" data-copy="#urlCode">Скопировать</button></div>
+            <pre class="code" id="urlCode">https://my-site.netlify.app/projects/web.html?lang=ru#skills
+└─┬─┘   └────────┬────────┘└───┬───┘└───┬───┘└──┬──┘└──┬─┘
+  │              │             │        │       │      │
+протокол       домен          путь     файл  параметр якорь</pre>
+            <div class="table-wrap mt-12">
+              <table>
+                <thead><tr><th>Часть</th><th>Пример</th></tr></thead>
+                <tbody>
+                  <tr><td>Протокол</td><td><code>https://</code></td></tr>
+                  <tr><td>Домен</td><td><code>my-site.netlify.app</code></td></tr>
+                  <tr><td>Путь</td><td><code>/projects/</code></td></tr>
+                  <tr><td>Файл</td><td><code>web.html</code></td></tr>
+                  <tr><td>Параметры</td><td><code>?lang=ru</code></td></tr>
+                  <tr><td>Якорь</td><td><code>#skills</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Виды хостинга</h3>
+            <div class="table-wrap mt-12">
+              <table>
+                <thead><tr><th>Тип</th><th>Для кого</th><th>Цена</th></tr></thead>
+                <tbody>
+                  <tr><td>Статический</td><td>Наш случай</td><td>0</td></tr>
+                  <tr><td>Виртуальный</td><td>WordPress/PHP</td><td>от ~100 ₽/мес</td></tr>
+                  <tr><td>VPS</td><td>Серьёзные проекты</td><td>от ~300 ₽/мес</td></tr>
+                  <tr><td>Выделенный</td><td>Крупные сервисы</td><td>от ~5000 ₽/мес</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 class="mt-24">Бесплатные статические хостинги</h3>
+            <div class="table-wrap mt-12">
+              <table>
+                <thead><tr><th>Сервис</th><th>Особенности</th></tr></thead>
+                <tbody>
+                  <tr><td>Netlify</td><td>Перетаскивание папки, поддомен <code>.netlify.app</code></td></tr>
+                  <tr><td>GitHub Pages</td><td>Из репозитория, поддомен <code>.github.io</code></td></tr>
+                  <tr><td>Vercel</td><td>Похож на Netlify, популярен у разработчиков</td></tr>
+                  <tr><td>Cloudflare Pages</td><td>Быстрая доставка по миру</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2 mt-24">
+          <div class="card">
+            <h3>HTTPS и коды состояния</h3>
+            <p class="hint">HTTP — данные летят открытым текстом. HTTPS — тот же HTTP + шифрование. Сертификаты Let’s Encrypt бесплатны и ставятся хостингами автоматически.</p>
+            <div class="table-wrap mt-12">
+              <table>
+                <thead><tr><th>Код</th><th>Значение</th><th>Когда встретите</th></tr></thead>
+                <tbody>
+                  <tr><td><code>200</code></td><td>OK</td><td>Обычное открытие</td></tr>
+                  <tr><td><code>301/302</code></td><td>Перенаправление</td><td>Переезд, редирект на HTTPS</td></tr>
+                  <tr><td><code>304</code></td><td>Not Modified</td><td>Используется кэш</td></tr>
+                  <tr><td><code>400</code></td><td>Bad Request</td><td>Некорректный запрос</td></tr>
+                  <tr><td><code>401</code></td><td>Unauthorized</td><td>Не выполнен вход</td></tr>
+                  <tr><td><code>403</code></td><td>Forbidden</td><td>Нет прав</td></tr>
+                  <tr><td><code>404</code></td><td>Not Found</td><td>Опечатка в адресе</td></tr>
+                  <tr><td><code>500</code></td><td>Internal Server Error</td><td>Сервер упал</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Домены и DNS</h3>
+            <p class="hint">DNS — «телефонная книга» интернета: связывает имена с IP-адресами.</p>
+            <div class="code-head mt-12"><span>dns</span><button class="copy-btn" type="button" data-copy="#dnsCode">Скопировать</button></div>
+            <pre class="code" id="dnsCode">my-site.netlify.app -> DNS -> 104.198.14.52
+ya.ru               -> DNS -> 77.88.55.242</pre>
+            <h4 class="mt-24">Свой домен</h4>
+            <ol style="padding-left:18px;color:var(--muted);font-size:.88rem;display:flex;flex-direction:column;gap:6px;margin-top:8px">
+              <li>Регистратор: <code>reg.ru</code>, <code>namecheap.com</code> и другие.</li>
+              <li>Цена: <code>.ru</code> ≈ 200–400 ₽/год, <code>.com</code> ≈ 1000–1500 ₽/год.</li>
+              <li>Покупается на год и продлевается.</li>
+              <li>Привязывается к хостингу через DNS-записи.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A11Y -->
+    <section id="a11y">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">04 · Доступность (a11y)</span>
+          <h2>Семантика, клавиатура, ARIA</h2>
+          <p class="lead">Сначала используйте нативные элементы. ARIA нужна только там, где нативной семантики не хватает.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card"><h4>Воспринимаемость</h4><p class="hint">Текст, <code>alt</code> у изображений, достаточный контраст.</p></div>
+          <div class="card"><h4>Управляемость</h4><p class="hint">Всё доступно с клавиатуры, фокус видим.</p></div>
+          <div class="card"><h4>Понятность</h4><p class="hint">Предсказуемое поведение, понятные ошибки.</p></div>
+        </div>
+
+        <div class="card mt-24">
+          <h3>ARIA-атрибуты</h3>
+          <div class="table-wrap mt-12">
+            <table>
+              <thead><tr><th>Атрибут</th><th>Когда использовать</th><th>Пример</th></tr></thead>
+              <tbody>
+                <tr><td><code>alt</code></td><td>Для изображений</td><td><code>&lt;img src="avatar.jpg" alt="Фото Ивана"&gt;</code></td></tr>
+                <tr><td><code>aria-label</code></td><td>Нет видимого текста</td><td><code>&lt;button aria-label="Закрыть меню"&gt;×&lt;/button&gt;</code></td></tr>
+                <tr><td><code>aria-labelledby</code></td><td>Ссылка на видимый заголовок</td><td><code>aria-labelledby="dialog-title"</code></td></tr>
+                <tr><td><code>aria-describedby</code></td><td>Описание или ошибка</td><td><code>aria-describedby="email-error"</code></td></tr>
+                <tr><td><code>aria-expanded</code></td><td>Раскрыт/свёрнут</td><td><code>aria-expanded="false"</code></td></tr>
+                <tr><td><code>aria-controls</code></td><td>Связь с управляемым</td><td><code>aria-controls="navLinks"</code></td></tr>
+                <tr><td><code>aria-selected</code></td><td>Выбранная вкладка</td><td><code>aria-selected="true"</code></td></tr>
+                <tr><td><code>aria-current</code></td><td>Текущий пункт навигации</td><td><code>aria-current="page"</code></td></tr>
+                <tr><td><code>aria-live</code></td><td>Динамические объявления</td><td><code>aria-live="polite"</code></td></tr>
+                <tr><td><code>aria-busy</code></td><td>Идёт загрузка</td><td><code>aria-busy="true"</code></td></tr>
+                <tr><td><code>aria-invalid</code></td><td>Ошибка в поле</td><td><code>aria-invalid="true"</code></td></tr>
+                <tr><td><code>aria-hidden</code></td><td>Скрыть декоративное</td><td><code>aria-hidden="true"</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">Значения <code>aria-*</code> в HTML — строки: <code>aria-expanded="true"</code>, а не <code>aria-expanded=true</code>.</p>
+        </div>
+
+        <div class="grid-2 mt-24">
+          <div class="card">
+            <h3>Форма с ошибкой</h3>
+            <div class="code-head mt-12"><span>form.html</span><button class="copy-btn" type="button" data-copy="#formCode">Скопировать</button></div>
+            <pre class="code" id="formCode">&lt;form action="#" method="POST"&gt;
+  &lt;label for="email"&gt;E-mail&lt;/label&gt;
+  &lt;input
+    type="email"
+    id="email"
+    name="email"
+    required
+    aria-describedby="email-error"
+  &gt;
+  &lt;p id="email-error" role="alert" hidden&gt;
+    Введите корректный e-mail
+  &lt;/p&gt;
+  &lt;button type="submit"&gt;Отправить&lt;/button&gt;
+&lt;/form&gt;</pre>
+          </div>
+          <div class="card">
+            <h3>Видимый фокус</h3>
+            <div class="code-head mt-12"><span>focus.css</span><button class="copy-btn" type="button" data-copy="#focusCode">Скопировать</button></div>
+            <pre class="code" id="focusCode">:focus-visible {
+  outline: 3px solid #ffb020;
+  outline-offset: 3px;
+  border-radius: 6px;
+}</pre>
+            <p class="hint mt-12">Нажмите <kbd>Tab</kbd> — фокус обводится янтарным. <code>Escape</code> закрывает меню.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API -->
+    <section id="api">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">05 · Работа с API</span>
+          <h2><code>fetch</code>, JSON и обработка ошибок</h2>
+          <p class="lead">Проверяйте <code>response.ok</code>, а не только <code>catch</code>: сетевые и HTTP-ошибки — разные вещи.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Запрос с обработкой ошибок</h3>
+            <div class="code-head mt-12"><span>fetch.js</span><button class="copy-btn" type="button" data-copy="#fetchCode">Скопировать</button></div>
+            <pre class="code" id="fetchCode">async function loadUsers() {
+  const status = document.querySelector("#status");
+  status.textContent = "Загрузка…";
+
+  try {
+    const response = await fetch(
+      "https://jsonplaceholder.typicode.com/users"
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const users = await response.json();
+    renderUsers(users);
+    status.textContent =
+      `Загружено пользователей: ${users.length}`;
+  } catch (error) {
+    status.textContent =
+      "Не удалось загрузить данные. Попробуйте ещё раз.";
+    console.error(error);
+  }
+}</pre>
+          </div>
+          <div class="card">
+            <h3>JSON</h3>
+            <div class="table-wrap mt-12">
+              <table>
+                <tbody>
+                  <tr><td><code>JSON.parse()</code></td><td>Строка → объект</td></tr>
+                  <tr><td><code>JSON.stringify()</code></td><td>Объект → строка</td></tr>
+                  <tr><td><code>response.json()</code></td><td>Читает тело и парсит JSON</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-head mt-16"><span>post.js</span><button class="copy-btn" type="button" data-copy="#postCode">Скопировать</button></div>
+            <pre class="code" id="postCode">const response = await fetch("/api/users", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({ name: "Иван" })
+});</pre>
+            <p class="hint">Не вставляйте данные с сервера через <code>innerHTML</code> без необходимости — используйте <code>textContent</code> и <code>createElement</code>.</p>
+          </div>
+        </div>
+
+        <div class="card mt-24">
+          <h3>HTTP-методы</h3>
+          <div class="table-wrap mt-12">
+            <table>
+              <thead><tr><th>Метод</th><th>Назначение</th></tr></thead>
+              <tbody>
+                <tr><td><code>GET</code></td><td>Получить данные</td></tr>
+                <tr><td><code>POST</code></td><td>Создать ресурс / отправить данные</td></tr>
+                <tr><td><code>PUT</code></td><td>Полностью обновить ресурс</td></tr>
+                <tr><td><code>PATCH</code></td><td>Частично обновить ресурс</td></tr>
+                <tr><td><code>DELETE</code></td><td>Удалить ресурс</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UI КОМПОНЕНТЫ -->
+    <section id="ui">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">06 · UI-компоненты</span>
+          <h2>Кнопки, состояния и доступность</h2>
+          <p class="lead">У каждого компонента есть набор состояний. Проектируйте их заранее — включая disabled и loading.</p>
+        </div>
+
+        <div class="card">
+          <h3>Варианты кнопок</h3>
+          <div class="mt-16" style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary" type="button">Primary</button>
+            <button class="btn btn-ghost" type="button">Ghost</button>
+            <button class="btn btn-primary" type="button" disabled>Disabled</button>
+            <button class="btn btn-ghost" type="button" id="demoToastBtn">Показать toast</button>
+          </div>
+          <div class="code-head mt-24"><span>button.css</span><button class="copy-btn" type="button" data-copy="#btnCss">Скопировать</button></div>
+          <pre class="code" id="btnCss">.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn:focus-visible {
+  outline: 3px solid #ffb020;
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}</pre>
+        </div>
+
+        <div class="grid-2 mt-24">
+          <div class="card">
+            <h3>Табы с ARIA</h3>
+            <div class="code-head mt-12"><span>tabs.html</span><button class="copy-btn" type="button" data-copy="#tabsCode">Скопировать</button></div>
+            <pre class="code" id="tabsCode">&lt;div role="tablist" aria-label="Фреймворки"&gt;
+  &lt;button
+    role="tab"
+    id="tab-react"
+    aria-selected="true"
+    aria-controls="panel-react"
+  &gt;React&lt;/button&gt;
+  &lt;button
+    role="tab"
+    id="tab-vue"
+    aria-selected="false"
+    aria-controls="panel-vue"
+    tabindex="-1"
+  &gt;Vue&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div role="tabpanel" id="panel-react"
+     aria-labelledby="tab-react"&gt;…&lt;/div&gt;
+&lt;div role="tabpanel" id="panel-vue"
+     aria-labelledby="tab-vue" hidden&gt;…&lt;/div&gt;</pre>
+          </div>
+          <div class="card">
+            <h3>Таблица компонентов</h3>
+            <div class="table-wrap mt-12">
+              <table>
+                <thead><tr><th>Компонент</th><th>Состояния</th></tr></thead>
+                <tbody>
+                  <tr><td>Button</td><td>hover, focus-visible, active, disabled, loading</td></tr>
+                  <tr><td>Input</td><td>focus, invalid, disabled, required</td></tr>
+                  <tr><td>Tabs</td><td>selected, focus</td></tr>
+                  <tr><td>Modal</td><td>open, closing, focus trap</td></tr>
+                  <tr><td>Toast</td><td>visible, hidden</td></tr>
+                  <tr><td>Skeleton</td><td>animated, static</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- МОДЕЛЬ: DFD -->
+    <section id="model">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">07 · Модель предметной области (DFD)</span>
+          <h2>Диаграмма потоков данных: обработка заявки</h2>
+          <p class="lead">Внешние сущности, процессы и хранилища данных. Кликните по элементу или потоку — справа появится описание.</p>
+        </div>
+
+        <div class="dfd-side">
+          <div class="dfd-wrap">
+            <svg class="dfd-svg" viewBox="0 0 1100 580" role="img" aria-label="DFD-диаграмма процесса обработки заявки">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#33487a"/>
+                </marker>
+              </defs>
+
+              <!-- Потоки данных (рисуются первыми, под блоками) -->
+              <g class="flow" data-id="F1" tabindex="0" role="button" aria-label="Поток: Заявка">
+                <path d="M150,270 L200,270" marker-end="url(#arrow)"/>
+                <text class="f-name" x="175" y="260" text-anchor="middle">Заявка</text>
+              </g>
+              <g class="flow" data-id="F2" tabindex="0" role="button" aria-label="Поток: Номер заявки">
+                <path d="M360,270 L400,270" marker-end="url(#arrow)"/>
+                <text class="f-name" x="380" y="260" text-anchor="middle">№</text>
+              </g>
+              <g class="flow" data-id="F3" tabindex="0" role="button" aria-label="Поток: Запись заявки">
+                <path d="M280,310 L280,390" marker-end="url(#arrow)"/>
+                <text class="f-name" x="292" y="355">Запись</text>
+              </g>
+              <g class="flow" data-id="F4" tabindex="0" role="button" aria-label="Поток: Данные заявки">
+                <path d="M360,415 L480,310" marker-end="url(#arrow)"/>
+                <text class="f-name" x="425" y="368" text-anchor="middle">Данные</text>
+              </g>
+              <g class="flow" data-id="F5" tabindex="0" role="button" aria-label="Поток: Нормативы">
+                <path d="M480,390 L480,310" marker-end="url(#arrow)"/>
+                <text class="f-name" x="492" y="355">Нормативы</text>
+              </g>
+              <g class="flow" data-id="F6" tabindex="0" role="button" aria-label="Поток: Готово">
+                <path d="M560,270 L600,270" marker-end="url(#arrow)"/>
+                <text class="f-name" x="580" y="260" text-anchor="middle">Готово</text>
+              </g>
+              <g class="flow" data-id="F7" tabindex="0" role="button" aria-label="Поток: Регламент">
+                <path d="M680,75 L680,230" marker-end="url(#arrow)"/>
+                <text class="f-name" x="692" y="155">Регламент</text>
+              </g>
+              <g class="flow" data-id="F8" tabindex="0" role="button" aria-label="Поток: Согласовано">
+                <path d="M760,270 L800,270" marker-end="url(#arrow)"/>
+                <text class="f-name" x="780" y="260" text-anchor="middle">Согл.</text>
+              </g>
+              <g class="flow" data-id="F9" tabindex="0" role="button" aria-label="Поток: Стоимость">
+                <path d="M645,480 L860,310" marker-end="url(#arrow)"/>
+                <text class="f-name" x="748" y="395" text-anchor="middle">Стоимость</text>
+              </g>
+              <g class="flow" data-id="F10" tabindex="0" role="button" aria-label="Поток: Результат">
+                <path d="M900,310 L900,390" marker-end="url(#arrow)"/>
+                <text class="f-name" x="912" y="355">Результат</text>
+              </g>
+
+              <!-- Внешние сущности -->
+              <g class="entity" data-id="E1" tabindex="0" role="button" aria-label="Клиент">
+                <rect x="20" y="235" width="130" height="70" rx="8"/>
+                <text class="t-id" x="85" y="265" text-anchor="middle">E1</text>
+                <text x="85" y="283" text-anchor="middle">Клиент</text>
+              </g>
+              <g class="entity" data-id="E2" tabindex="0" role="button" aria-label="Менеджер">
+                <rect x="615" y="15" width="130" height="60" rx="8"/>
+                <text class="t-id" x="680" y="42" text-anchor="middle">E2</text>
+                <text class="t-id" x="680" y="42" text-anchor="middle">E2</text>
+                <text x="680" y="60" text-anchor="middle">Менеджер</text>
+              </g>
+              <g class="entity" data-id="E3" tabindex="0" role="button" aria-label="Биллинг">
+                <rect x="580" y="480" width="130" height="60" rx="8"/>
+                <text class="t-id" x="645" y="507" text-anchor="middle">E3</text>
+                <text x="645" y="525" text-anchor="middle">Биллинг</text>
+              </g>
+
+              <!-- Процессы -->
+              <g class="process" data-id="P1" tabindex="0" role="button" aria-label="Принять заявку">
+                <rect x="200" y="230" width="160" height="80" rx="14"/>
+                <text class="p-id" x="280" y="262" text-anchor="middle">П1</text>
+                <text class="p-name" x="280" y="282" text-anchor="middle">Принять заявку</text>
+              </g>
+              <g class="process" data-id="P2" tabindex="0" role="button" aria-label="Проверить данные">
+                <rect x="400" y="230" width="160" height="80" rx="14"/>
+                <text class="p-id" x="480" y="262" text-anchor="middle">П2</text>
+                <text class="p-name" x="480" y="282" text-anchor="middle">Проверить данные</text>
+              </g>
+              <g class="process" data-id="P3" tabindex="0" role="button" aria-label="Согласовать">
+                <rect x="600" y="230" width="160" height="80" rx="14"/>
+                <text class="p-id" x="680" y="262" text-anchor="middle">П3</text>
+                <text class="p-name" x="680" y="282" text-anchor="middle">Согласовать</text>
+              </g>
+              <g class="process" data-id="P4" tabindex="0" role="button" aria-label="Исполнить">
+                <rect x="800" y="230" width="160" height="80" rx="14"/>
+                <text class="p-id" x="880" y="262" text-anchor="middle">П4</text>
+                <text class="p-name" x="880" y="282" text-anchor="middle">Исполнить</text>
+              </g>
+
+              <!-- Хранилища данных -->
+              <g class="store" data-id="D1" tabindex="0" role="button" aria-label="База заявок">
+                <rect class="hit" x="200" y="390" width="160" height="50"/>
+                <path class="store-path" d="M200,390 L360,390 M200,390 L200,440 M200,440 L360,440"/>
+                <text class="s-name" x="280" y="421" text-anchor="middle">D1 · Заявки</text>
+              </g>
+              <g class="store" data-id="D2" tabindex="0" role="button" aria-label="Справочник клиентов">
+                <rect class="hit" x="400" y="390" width="160" height="50"/>
+                <path class="store-path" d="M400,390 L560,390 M400,390 L400,440 M400,440 L560,440"/>
+                <text class="s-name" x="480" y="421" text-anchor="middle">D2 · Справочник</text>
+              </g>
+              <g class="store" data-id="D3" tabindex="0" role="button" aria-label="Архив заявок">
+                <rect class="hit" x="800" y="390" width="160" height="50"/>
+                <path class="store-path" d="M800,390 L960,390 M800,390 L800,440 M800,440 L960,440"/>
+                <text class="s-name" x="880" y="421" text-anchor="middle">D3 · Архив</text>
+              </g>
+            </svg>
+            <div class="dfd-legend">
+              <span><i class="entity"></i> Внешняя сущность</span>
+              <span><i class="process"></i> Процесс</span>
+              <span><i class="store"></i> Хранилище</span>
+              <span><i class="flow"></i> Поток данных</span>
+            </div>
+          </div>
+
+          <aside class="detail-panel" id="dfdDetail" aria-live="polite">
+            <div class="empty">Выберите элемент на диаграмме</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- UX / IDEF0 -->
+    <section id="ux">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">08 · Декомпозиция процесса (IDEF0)</span>
+          <h2>От заявки до результата: 5 шагов</h2>
+          <p class="lead">Каждый блок описан по схеме ICOM: Input (вход), Control (управление), Output (выход), Mechanism (механизм). Кликните по шагу.</p>
+        </div>
+
+        <div class="idef-steps" id="idefSteps"></div>
+
+        <div class="idef-main-flow" id="idefMainFlow">
+          <span>A1</span><span class="arr">→</span>
+          <span>A2</span><span class="arr">→</span>
+          <span>A3</span><span class="arr">→</span>
+          <span>A4</span><span class="arr">→</span>
+          <span>A5</span>
+        </div>
+
+        <div class="idef-diagram" id="idefDiagram"></div>
+      </div>
+    </section>
+
+    <!-- КЛАССИФИКАТОР -->
+    <section id="classifier">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">09 · Классификатор предметной области</span>
+          <h2>Иерархический справочник</h2>
+          <p class="lead">Сворачиваемые узлы, иерархическая нумерация и выделение активного элемента — как в классических CASE-средствах.</p>
+        </div>
+
+        <div class="tree-toolbar">
+          <button type="button" id="treeExpandAll">Развернуть всё</button>
+          <button type="button" id="treeCollapseAll">Свернуть всё</button>
+          <span class="tree-hint" id="treeHint">Кликните по узлу, чтобы увидеть описание</span>
+        </div>
+
+        <div class="tree" id="tree" role="tree" aria-label="Классификатор предметной области"></div>
+
+        <div class="tree-detail" id="treeDetail" aria-live="polite">
+          <div class="empty">Выберите элемент в дереве</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЧЕК-ЛИСТ -->
+    <section id="checklist">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">10 · Итоговый чек-лист</span>
+          <h2>Проверьте себя по всем темам</h2>
+          <p class="lead">Отмечайте пункты — прогресс сохраняется в браузере.</p>
+        </div>
+
+        <div class="card">
+          <div class="checklist" id="checklistBox"></div>
+          <div class="plan-bar mt-16"><i id="checklistBar"></i></div>
+          <p class="hint mt-12">Пройдено <span id="checklistDone">0</span> из <span id="checklistTotal">0</span> · <span id="checklistPct">0%</span></p>
+          <button class="btn btn-ghost btn-sm mt-12" id="checklistReset" type="button">Сбросить</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <p><b style="color:var(--text)">Фронтенд · Единый интерактивный конспект</b></p>
+        <p style="margin-top:6px">HTML, JavaScript, публикация, доступность, API, UI-компоненты, DFD-модель, IDEF0-декомпозиция и классификатор.</p>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="#hero" style="color:var(--muted);text-decoration:none;font-size:.84rem">В начало</a>
+        <a href="#model" style="color:var(--muted);text-decoration:none;font-size:.84rem">Модель</a>
+        <a href="#ux" style="color:var(--muted);text-decoration:none;font-size:.84rem">Декомпозиция</a>
+        <a href="#classifier" style="color:var(--muted);text-decoration:none;font-size:.84rem">Классификатор</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
